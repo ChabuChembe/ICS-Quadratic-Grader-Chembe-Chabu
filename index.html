@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadratic Solver & Grade Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .calculator {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .calculator h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-compute {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-compute:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-reset {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-reset:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+        
+        .result.error {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+        
+        .result h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .result p {
+            margin: 8px 0;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .instruction {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .instruction p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Quadratic Solver & Grade Calculator</h1>
+            <p>ICT251 Web Technologies Assignment</p>
+        </div>
+
+        <!-- Quadratic Equation Solver -->
+        <div class="calculator">
+            <h2>Quadratic Equation Solver</h2>
+            
+            <div class="instruction">
+                <p><strong>Solves equations in the form:</strong> ax² + bx + c = 0</p>
+                <p>Enter values for a, b, and c (where a ≠ 0)</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="coef-a">Coefficient a:</label>
+                <input type="number" id="coef-a" placeholder="Enter value for a" step="any">
+            </div>
+            
+            <div class="form-group">
+                <label for="coef-b">Coefficient b:</label>
+                <input type="number" id="coef-b" placeholder="Enter value for b" step="any">
+            </div>
+            
+            <div class="form-group">
+                <label for="coef-c">Coefficient c:</label>
+                <input type="number" id="coef-c" placeholder="Enter value for c" step="any">
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-compute" onclick="solveQuadratic()">Compute</button>
+                <button class="btn-reset" onclick="resetQuadratic()">Reset</button>
+            </div>
+            
+            <div id="quadratic-result" class="result"></div>
+        </div>
+
+        <!-- Grading System -->
+        <div class="calculator">
+            <h2>Grade Calculator</h2>
+            
+            <div class="instruction">
+                <p><strong>Grade Scale:</strong> A+ (85-100), A (75-84), B+ (65-74), B (60-64), C+ (55-59), C (50-54), D (0-49)</p>
+                <p>Enter a score between 0 and 100</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="score">Score (0-100):</label>
+                <input type="number" id="score" placeholder="Enter score" min="0" max="100" step="1">
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-compute" onclick="calculateGrade()">Compute</button>
+                <button class="btn-reset" onclick="resetGrade()">Reset</button>
+            </div>
+            
+            <div id="grade-result" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Helper functions for calculating quadratic roots
+        function calculateQuadraticX1(a, b, decide) {
+            var x1 = (-b + Math.sqrt(decide)) / (2 * a);
+            return x1;
+        }
+
+        function calculateQuadraticX2(a, b, decide) {
+            var x2 = (-b - Math.sqrt(decide)) / (2 * a);
+            return x2;
+        }
+
+        // Quadratic Equation Solver
+        function solveQuadratic() {
+            var a = parseFloat(document.getElementById('coef-a').value);
+            var b = parseFloat(document.getElementById('coef-b').value);
+            var c = parseFloat(document.getElementById('coef-c').value);
+            var resultDiv = document.getElementById('quadratic-result');
+            
+            // Validation
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                showResult(resultDiv, 'error', 
+                    '<h3>Invalid Input</h3><p>Please enter valid numbers for all coefficients (a, b, and c).</p>');
+                return;
+            }
+            
+            if (a === 0) {
+                showResult(resultDiv, 'error', 
+                    '<h3>Invalid Input</h3><p>Coefficient "a" cannot be zero. This would not be a quadratic equation.</p>');
+                return;
+            }
+            
+            // Calculate discriminant
+            var decide = Math.pow(b, 2) - (4 * a * c);
+            
+            var resultHTML = '<h3>Solution</h3>';
+            resultHTML += '<p><strong>Equation:</strong> ' + a + 'x² + ' + b + 'x + ' + c + ' = 0</p>';
+            resultHTML += '<p><strong>Discriminant (D):</strong> ' + decide.toFixed(4) + '</p>';
+            
+            // Check discriminant and calculate roots
+            if (decide < 0) {
+                // Complex roots
+                var realPart = -b / (2 * a);
+                var imaginaryPart = Math.sqrt(-decide) / (2 * a);
+                resultHTML += '<p><strong>Nature of Roots:</strong> Two complex conjugate roots</p>';
+                resultHTML += '<p><strong>Root 1:</strong> x = ' + realPart.toFixed(4) + ' + ' + imaginaryPart.toFixed(4) + 'i</p>';
+                resultHTML += '<p><strong>Root 2:</strong> x = ' + realPart.toFixed(4) + ' - ' + imaginaryPart.toFixed(4) + 'i</p>';
+            } 
+            else if (decide >= 0) {
+                // Real roots
+                var x1 = calculateQuadraticX1(a, b, decide);
+                var x2 = calculateQuadraticX2(a, b, decide);
+                
+                if (decide === 0) {
+                    resultHTML += '<p><strong>Nature of Roots:</strong> One real repeated root</p>';
+                    resultHTML += '<p><strong>Root:</strong> x = ' + x1.toFixed(4) + '</p>';
+                } else {
+                    resultHTML += '<p><strong>Nature of Roots:</strong> Two distinct real roots</p>';
+                    resultHTML += '<p><strong>Root 1:</strong> x = ' + x1.toFixed(4) + '</p>';
+                    resultHTML += '<p><strong>Root 2:</strong> x = ' + x2.toFixed(4) + '</p>';
+                }
+            }
+            
+            showResult(resultDiv, 'success', resultHTML);
+        }
+        
+        function resetQuadratic() {
+            document.getElementById('coef-a').value = '';
+            document.getElementById('coef-b').value = '';
+            document.getElementById('coef-c').value = '';
+            document.getElementById('quadratic-result').classList.remove('show');
+        }
+        
+        // Grade Calculator
+        function calculateGrade() {
+            var scoreInput = document.getElementById('score').value;
+            var score = parseInt(scoreInput);
+            var resultDiv = document.getElementById('grade-result');
+            
+            // Validation
+            if (scoreInput === '' || isNaN(score)) {
+                showResult(resultDiv, 'error', 
+                    '<h3>Invalid Input</h3><p>Please enter a valid number for the score.</p>');
+                return;
+            }
+            
+            if (score < 0 || score > 100) {
+                showResult(resultDiv, 'error', 
+                    '<h3>Out of Range</h3><p>Score must be between 0 and 100.</p>');
+                return;
+            }
+            
+            // Determine grade based on exact scale
+            var grade;
+            if (score >= 85 && score <= 100) {
+                grade = 'A+';
+            } else if (score >= 75 && score <= 84) {
+                grade = 'A';
+            } else if (score >= 65 && score <= 74) {
+                grade = 'B+';
+            } else if (score >= 60 && score <= 64) {
+                grade = 'B';
+            } else if (score >= 55 && score <= 59) {
+                grade = 'C+';
+            } else if (score >= 50 && score <= 54) {
+                grade = 'C';
+            } else {
+                grade = 'D';
+            }
+            
+            var resultHTML = '<h3>Grade Result</h3>';
+            resultHTML += '<p><strong>Score ' + score + ' → Grade ' + grade + '</strong></p>';
+            
+            showResult(resultDiv, 'success', resultHTML);
+        }
+        
+        function resetGrade() {
+            document.getElementById('score').value = '';
+            document.getElementById('grade-result').classList.remove('show');
+        }
+        
+        // Helper function to show results
+        function showResult(element, type, content) {
+            element.className = 'result show ' + type;
+            element.innerHTML = content;
+        }
+    </script>
+</body>
+</html>
